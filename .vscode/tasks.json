@@ -1,0 +1,56 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build OpenCV and OpenGL",
+            "type": "shell",
+            "command": "C:/msys64/mingw64/bin/g++.exe",
+            "args": [
+                "-std=c++17",
+                "-g",
+                "-fdiagnostics-color=always",
+              
+                "src/main.cpp",
+                "src/EBO.cpp",
+                "src/VAO.cpp",
+                "src/VBO.cpp",
+                "src/shaderClass.cpp",
+                "src/camera.cpp",
+                "src/mesh.cpp",
+
+                // OpenCV include and library paths
+                "-IC:/msys64/mingw64/include/opencv4",
+                "-LC:/msys64/mingw64/lib",
+                "-lopencv_core",
+                "-lopencv_imgcodecs",
+                "-lopencv_imgproc",
+                "-lopencv_highgui",
+                "-lopencv_videoio",
+                "-lopencv_objdetect",
+
+                // OpenGL include and library paths
+                "C:/OpenGL/glad/src/glad.c",
+                "-IC:/OpenGL/glad/include",
+                "-IC:/msys64/mingw64/include",
+                "-LC:/msys64/mingw64/lib",
+                "-lglfw3",
+                "-lopengl32",
+
+                "-lgdi32",
+                "-luser32",
+                "-lkernel32",
+                "-lshell32",
+
+                "-o",
+                "${workspaceFolder}/src/main.exe"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": [
+                "$gcc"
+            ]
+        }   
+    ]
+}
